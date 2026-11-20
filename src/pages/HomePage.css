@@ -11850,3 +11850,118 @@ html.home-services-scroll {
     transform: translate(63%, -50%) scale(.82);
   }
 }
+
+.home-page > main > #home-scene-actions {
+  background: #fff;
+}
+
+.home-page > main > #home-scene-actions .home-heading__eyebrow {
+  color: var(--home-blue);
+}
+
+.home-page > main > #home-scene-actions .home-heading h2 {
+  color: var(--home-blue);
+}
+
+.home-page > main > #home-scene-actions .home-heading p {
+  color: var(--home-muted);
+}
+
+.home-page > main > #home-scene-actions .home-quick-card {
+  border-color: #e5eaf1;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(18, 46, 91, .08);
+}
+
+.home-page > main > #home-scene-impact .home-growth__chart {
+  min-height: 240px;
+}
+
+.home-page > main > #home-scene-impact .home-growth__dashboard {
+  top: -12px;
+  right: 4%;
+  width: auto;
+  max-width: 42%;
+  height: calc(100% + 24px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.home-page > main > #home-scene-impact .home-growth__dashboard-caption {
+  right: 12px;
+  bottom: 8px;
+  max-width: 38%;
+  text-align: right;
+}
+
+.home-page > main > #home-scene-branches .home-branches__map {
+  border-color: #dce5f0;
+  background: #e8edf5;
+  box-shadow: 0 20px 48px rgba(0, 20, 64, .14);
+}
+
+.home-page > main > #home-scene-branches .home-branches__map::before {
+  background-image: radial-gradient(rgba(0, 46, 138, .17) .7px, transparent .7px);
+}
+
+.home-page > main > #home-scene-branches .home-branches__map-glow {
+  background: rgba(212, 167, 53, .13);
+}
+
+.home-page > main > #home-scene-branches .home-branches__map-art > img {
+  filter: drop-shadow(0 10px 20px rgba(0, 25, 82, .18));
+}
+
+.home-page > main > #home-scene-branches .home-branches__map-label,
+.home-page > main > #home-scene-branches .home-branches__map-caption {
+  border-color: #e1e8f1;
+  color: var(--home-blue);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 5px 16px rgba(0, 28, 79, .08);
+}
+
+.home-page > main > #home-scene-branches .home-branches__map-label svg,
+.home-page > main > #home-scene-branches .home-branches__map-caption span {
+  color: var(--home-blue);
+}
+
+.home-page > main > #home-scene-branches .home-branch-pin {
+  color: #fff;
+}
+
+.home-page > main > #home-scene-branches .home-branch-pin svg {
+  filter:
+    drop-shadow(0 0 1px #002e8a)
+    drop-shadow(0 2px 3px rgba(0, 19, 62, .72));
+}
+
+.home-page > main > #home-scene-branches .home-branch-pin:hover,
+.home-page > main > #home-scene-branches .home-branch-pin:focus-visible,
+.home-page > main > #home-scene-branches .home-branch-pin.is-selected {
+  color: var(--home-gold);
+}
+
+.home-page > main > #home-scene-actions .home-quick-card__icon.has-image {
+  width: 58px;
+  height: 58px;
+  flex-basis: 58px;
+}
+
+@media (max-width: 760px) {
+  .home-page > main > #home-scene-actions .home-quick-card__icon.has-image {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .home-page > main > #home-scene-impact .home-growth__chart {
+    min-height: 210px;
+  }
+
+  .home-page > main > #home-scene-impact .home-growth__dashboard {
+    top: 0;
+    right: 3%;
+    max-width: 45%;
+    height: 100%;
+  }
+}

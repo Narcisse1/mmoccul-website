@@ -335,35 +335,213 @@
   text-align: right;
 }
 
-.branches-grid {
+.branches-carousel {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.branches-carousel__stage {
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+
+.branches-carousel__stage:active {
+  cursor: grabbing;
+}
+
+.branches-carousel__stage:focus-visible {
+  border-radius: 22px;
+  outline: 3px solid rgba(212, 167, 53, .68);
+  outline-offset: 5px;
+}
+
+.branches-carousel__controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  margin-top: 21px;
+}
+
+.branches-carousel__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #667085;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.branches-carousel__count strong {
+  color: var(--branches-blue);
+  font-size: 17px;
+  letter-spacing: -.04em;
+}
+
+.branches-carousel__count i {
+  width: 23px;
+  height: 1px;
+  background: var(--branches-gold);
+}
+
+.branches-carousel__dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.branches-carousel__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c8d1df;
+  cursor: pointer;
+  transition: width 180ms ease, border-radius 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.branches-carousel__dots button:hover {
+  background: #9a741b;
+  transform: scale(1.2);
+}
+
+.branches-carousel__dots button.is-active {
+  width: 24px;
+  border-radius: 99px;
+  background: var(--branches-gold);
+}
+
+.branches-carousel__dots button:focus-visible,
+.branches-carousel__arrows button:focus-visible {
+  outline: 3px solid rgba(212, 167, 53, .72);
+  outline-offset: 3px;
+}
+
+.branches-carousel__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.branches-carousel__arrows button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(0, 46, 138, .2);
+  border-radius: 50%;
+  color: var(--branches-blue);
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(19, 46, 87, .06);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.branches-carousel__arrows button:hover {
+  border-color: var(--branches-blue);
+  color: #fff;
+  background: var(--branches-blue);
+  transform: translateY(-2px);
 }
 
 .branch-card {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  padding: 19px;
-  border: 1px solid #e5eaf1;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 7px 23px rgba(24, 49, 87, .04);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 21px;
+  cursor: grab;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(212, 167, 53, .11), transparent 39%),
+    linear-gradient(145deg, #fff, #f4f7fc);
+  box-shadow: 0 13px 30px rgba(19, 46, 87, .055), inset 0 1px 0 rgba(255, 255, 255, .95);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(.2, .72, .2, 1);
+}
+
+.branch-card:active {
+  cursor: grabbing;
+}
+
+.branch-card--exit.branch-card--next {
+  animation: branch-card-swipe-out-left 220ms cubic-bezier(.55, 0, .8, .35) both;
+  pointer-events: none;
+}
+
+.branch-card--exit.branch-card--previous {
+  animation: branch-card-swipe-out-right 220ms cubic-bezier(.55, 0, .8, .35) both;
+  pointer-events: none;
+}
+
+.branch-card--enter.branch-card--next {
+  animation: branch-card-swipe-in-right 440ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.branch-card--enter.branch-card--previous {
+  animation: branch-card-swipe-in-left 440ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.branch-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.branch-card::before {
+  position: absolute;
+  z-index: 0;
+  top: -72px;
+  right: -56px;
+  width: 185px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(0, 46, 138, .08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 17px rgba(0, 46, 138, .025), 0 0 0 36px rgba(212, 167, 53, .04);
+  content: '';
+  pointer-events: none;
+  transition: transform 450ms cubic-bezier(.2, .72, .2, 1);
+}
+
+.branch-card::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--branches-gold), #f3dfaa 44%, rgba(0, 46, 138, .14));
+  content: '';
+  pointer-events: none;
+}
+
+.branch-card.branches-reveal.is-visible {
+  animation: branch-card-deal-in 520ms cubic-bezier(.16, 1, .3, 1) backwards;
+  animation-delay: var(--branches-delay, 0ms);
 }
 
 .branch-card:hover {
-  border-color: rgba(212, 167, 53, .72);
-  box-shadow: 0 16px 32px rgba(24, 49, 87, .095);
-  transform: translateY(-4px);
+  border-color: rgba(212, 167, 53, .62);
+  box-shadow: 0 22px 45px rgba(19, 46, 87, .13), inset 0 1px 0 #fff;
+  transform: translateY(-6px);
+}
+
+.branch-card:hover::before {
+  transform: translate(-10px, 8px) scale(1.05);
+}
+
+.branch-card--selected {
+  border-color: rgba(212, 167, 53, .78);
+  box-shadow: 0 16px 36px rgba(19, 46, 87, .095), 0 0 0 2px rgba(212, 167, 53, .11);
 }
 
 .branch-card--head-office {
-  border-color: rgba(212, 167, 53, .55);
+  border-color: rgba(212, 167, 53, .52);
   background:
-    radial-gradient(circle at 100% 0%, rgba(212, 167, 53, .09), transparent 32%),
-    #fff;
+    radial-gradient(ellipse at 100% 0%, rgba(212, 167, 53, .15), transparent 39%),
+    linear-gradient(145deg, #fff, #fbf8ef);
 }
 
 .branch-card__top {
@@ -376,20 +554,22 @@
 
 .branch-card__icon {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   place-items: center;
-  border: 1px solid #e8edf4;
-  border-radius: 13px;
-  color: var(--branches-blue);
-  background: #f1f5fb;
-  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+  border: 1px solid rgba(212, 167, 53, .42);
+  border-radius: 17px;
+  color: #735810;
+  background: linear-gradient(145deg, #fff9e9, #f5e6bc);
+  box-shadow: 0 8px 20px rgba(144, 104, 14, .1), inset 0 1px 0 #fff;
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease, transform 200ms ease;
 }
 
 .branch-card:hover .branch-card__icon {
-  border-color: rgba(212, 167, 53, .36);
-  color: #9a741b;
-  background: #fff7df;
+  border-color: var(--branches-gold);
+  color: var(--branches-blue);
+  background: #fff;
+  transform: translateY(-2px);
 }
 
 .branch-card__badge {
@@ -408,28 +588,47 @@
 }
 
 .branch-card__number {
-  color: #d5dce7;
+  color: #738096;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .12em;
 }
 
-.branch-card h3 {
-  min-height: 42px;
-  margin: 16px 0 13px;
+.branch-card__eyebrow {
+  display: block;
+  margin-top: 20px;
   color: var(--branches-blue);
-  font-size: 15px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: -.02em;
-  line-height: 1.4;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.branch-card h3 {
+  min-height: 44px;
+  margin: 7px 0 14px;
+  color: var(--branches-blue);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.3;
+}
+
+.branch-card h3 a {
+  color: inherit;
+  transition: color 160ms ease;
+}
+
+.branch-card h3 a:hover {
+  color: #9a741b;
 }
 
 .branch-card__info {
   display: grid;
   gap: 11px;
-  padding: 13px 0;
-  border-top: 1px solid #edf0f4;
-  border-bottom: 1px solid #edf0f4;
+  padding: 15px 0;
+  border-top: 1px solid rgba(0, 46, 138, .09);
+  border-bottom: 1px solid rgba(0, 46, 138, .09);
 }
 
 .branch-card__row {
@@ -438,13 +637,13 @@
   align-items: start;
   gap: 9px;
   color: #526176;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
 .branch-card__row > svg {
   margin-top: 1px;
-  color: #a17a1f;
+  color: #9a741b;
 }
 
 .branch-card__row a {
@@ -491,6 +690,18 @@
   transform: translateY(-1px);
 }
 
+.branch-card__map[aria-pressed='true'] {
+  border-color: var(--branches-blue);
+  color: #fff;
+  background: var(--branches-blue);
+}
+
+.branch-card__map[aria-pressed='true']:hover {
+  border-color: #9a741b;
+  color: #1d2939;
+  background: var(--branches-gold);
+}
+
 .branch-card__call {
   color: #fff !important;
   border-color: var(--branches-blue) !important;
@@ -518,7 +729,7 @@
   gap: 6px;
   margin-top: 12px;
   color: var(--branches-blue);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
   transition: color 160ms ease, gap 160ms ease;
 }
@@ -526,6 +737,24 @@
 .branch-card__details:hover {
   gap: 9px;
   color: #99721a;
+}
+
+@keyframes branch-card-swipe-out-left {
+  to { opacity: 0; transform: translateX(-58px) rotateY(8deg) scale(.97); }
+}
+
+@keyframes branch-card-swipe-out-right {
+  to { opacity: 0; transform: translateX(58px) rotateY(-8deg) scale(.97); }
+}
+
+@keyframes branch-card-swipe-in-right {
+  from { opacity: 0; transform: translateX(58px) rotateY(-8deg) scale(.97); }
+  to { opacity: 1; transform: translateX(0) rotateY(0) scale(1); }
+}
+
+@keyframes branch-card-swipe-in-left {
+  from { opacity: 0; transform: translateX(-58px) rotateY(8deg) scale(.97); }
+  to { opacity: 1; transform: translateX(0) rotateY(0) scale(1); }
 }
 
 .branches-empty {
@@ -910,10 +1139,6 @@
 }
 
 @media (max-width: 1000px) {
-  .branches-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .branches-map__panel {
     grid-template-columns: minmax(0, 1fr) 290px;
   }
@@ -1046,9 +1271,45 @@
     padding-inline: 5px;
   }
 
-  .branches-grid {
-    grid-template-columns: 1fr;
-    gap: 11px;
+  .branches-carousel {
+    width: 100%;
+  }
+
+  .branches-carousel__controls {
+    grid-template-columns: auto 1fr auto;
+    gap: 9px;
+    margin-top: 15px;
+  }
+
+  .branches-carousel__dots {
+    gap: 5px;
+  }
+
+  .branches-carousel__dots button {
+    width: 6px;
+    height: 6px;
+  }
+
+  .branches-carousel__dots button.is-active {
+    width: 18px;
+  }
+
+  .branches-carousel__arrows {
+    gap: 5px;
+  }
+
+  .branches-carousel__arrows button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .branches-carousel__count {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .branches-carousel__count strong {
+    font-size: 14px;
   }
 
   .branch-card {

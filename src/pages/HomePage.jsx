@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   Banknote,
   Building2,
   Check,
@@ -12,7 +11,6 @@ import {
   Clock3,
   CreditCard,
   Headphones,
-  HeartHandshake,
   Landmark,
   MapPin,
   PiggyBank,
@@ -32,16 +30,12 @@ import communityImage from '../assets/assets3/community.png'
 import mobileImage from '../assets/assets3/mobile_banking.png'
 import savingsImage from '../assets/assets3/savings.png'
 import serviceImage from '../assets/assets3/customer_service.png'
-import aboutImage from '../assets/assets3/about_us.png'
 import toolboxImage from '../assets/assets4/optimized/toolbox.png'
 import cameroonBranchMapImage from '../assets/assets4/optimized/cameroon-branches.png'
-import cobacCrestImage from '../assets/assets4/optimized/cobac-crest.png'
-import digitalDashboardImage from '../assets/assets4/optimized/dashboard.png'
 import financialShieldImage from '../assets/assets4/optimized/security-shield.png'
 import appPhoneImage from '../assets/assets4/Modern Banking App Smartphone Mockup.png'
 import debitCardImage from '../assets/assets4/Blue Bank Card Mockup.png'
 import appManImage from '../assets/assets4/Friendly Banker Promoting Mobile Banking.png'
-import memberCoupleImage from '../assets/assets4/Smiling Couple in Matching Blue Attire (1).png'
 import cameroonRegionMapImage from '../assets/assets4/service-icons/Cameroon Blue Regional Map.png'
 import serviceBillPaymentsImage from '../assets/assets4/service-icons/Bills Paid, Dreams Made Real.png'
 import serviceFixedDepositImage from '../assets/assets4/service-icons/Happy Couple Exploring Gold Investment.png'
@@ -51,6 +45,8 @@ import serviceMobileBankingImage from '../assets/assets4/service-icons/Modern Ba
 import serviceBusinessLoanImage from '../assets/assets4/service-icons/Small Shop Success with Mmockmbie Credit Union.png'
 import servicePersonalLoanImage from '../assets/assets4/service-icons/Smiling Motorcyclist with Loan Approval.png'
 import serviceSavingsFeatureImage from '../assets/assets4/service-icons/Saving Dreams, One Coin at a Time.png'
+import homeHeroImage from '../assets/assets4/service-icons/HERO image 1.jpeg'
+import phoneGirlImage from '../assets/assets4/service-icons/phone_girl-removebg-preview.png'
 import serviceHomeImage from '../assets/assets4/optimized/service-icons/home.png'
 import './HomePage.css'
 
@@ -108,7 +104,7 @@ const heroSlides = [
     eyebrow: 'Growing together across Cameroon',
     heading: ['Stronger', 'Together'],
     description: 'Join more than 26,000 members who are building a shared future through reliable, member-focused cooperative finance.',
-    image: aboutImage,
+    image: homeHeroImage,
     icon: ShieldCheck,
     action: 'Join the Cooperative',
     to: '/create-account',
@@ -144,17 +140,6 @@ const services = [
   { title: 'Bill Payments', description: 'Take care of supported bills through MMOCCUL’s available service channels. Get help with payment steps and keep everyday payments connected to your financial routine.', icon: CreditCard, image: serviceBillPaymentsImage },
 ]
 
-const advantages = [
-  { title: 'Member-owned institution', description: 'A cooperative that puts members and communities first.', icon: Users },
-  { title: 'Fast & flexible loans', description: 'Member-focused financing options for personal and business needs.', icon: Banknote },
-  { title: 'Competitive interest rates', description: 'Savings and lending options designed around member needs.', icon: PiggyBank },
-  { title: 'COBAC regulated & secure', description: 'A Category 1 microfinance institution licensed by COBAC.', icon: ShieldCheck },
-  { title: 'Growing digital banking', description: 'Convenient services that help you stay connected to your money.', icon: Smartphone },
-  { title: 'Dedicated customer support', description: 'Friendly guidance from a team that is ready to help.', icon: Headphones },
-  { title: 'Financial inclusion focus', description: 'Committed to extending practical services across communities.', icon: HeartHandshake },
-  { title: 'Transparent operations', description: 'Clear information and member-focused cooperative service.', icon: BadgeCheck },
-]
-
 const membershipBenefits = [
   { title: 'Mobile Banking', description: 'Everyday banking, wherever you are.', icon: Smartphone, image: appPhoneImage, cta: 'Open the App', href: 'https://mmocculonline.com/auth/login' },
   { title: 'Savings & Growth', description: 'Build a savings habit around your goals.', icon: PiggyBank, image: serviceSavingsFeatureImage, cta: 'Start Saving', to: '/services/savings-accounts' },
@@ -162,12 +147,6 @@ const membershipBenefits = [
   { title: 'Money Transfers', description: 'Send and receive money with ease.', icon: ArrowUpRight, image: serviceTransfersImage, cta: 'Send Money', to: '/services/money-transfer' },
   { title: 'ATM / VISA Card', description: 'Access your money with a debit card.', icon: CreditCard, image: debitCardImage, cta: 'Get Your Card', to: '/cards' },
   { title: 'Secure Banking', description: 'Your security and trust are our priority.', icon: ShieldCheck, image: financialShieldImage, cta: 'Learn More', to: '/about' },
-]
-
-const testimonialPlaceholders = [
-  { initials: 'MM', role: 'MMOCCUL member', quote: 'A verified member experience will be featured here soon.' },
-  { initials: 'MM', role: 'MMOCCUL member', quote: 'We are gathering stories from members across our communities.' },
-  { initials: 'MM', role: 'MMOCCUL member', quote: 'Member voices matter. Check back for stories shared with permission.' },
 ]
 
 const branchMapPoints = [
@@ -196,10 +175,8 @@ const homeScenes = [
   { id: 'home-scene-branches', label: 'Our branches' },
   { id: 'home-scene-services', label: 'Services' },
   { id: 'home-scene-card', label: 'ATM and VISA debit cards' },
-  { id: 'home-scene-advantage', label: 'The MMOCCUL Advantage' },
   { id: 'home-scene-mobile', label: 'Mobile banking' },
   { id: 'home-scene-membership', label: 'Membership' },
-  { id: 'home-scene-testimonials', label: 'Member voices' },
   { id: 'home-scene-cta', label: 'Join MMOCCUL' },
 ]
 
@@ -283,21 +260,14 @@ export const HomePage = () => {
   const [heroInView, setHeroInView] = useState(false)
   const [typedCharacters, setTypedCharacters] = useState(0)
   const [heroHovered, setHeroHovered] = useState(false)
-  const [activeAdvantage, setActiveAdvantage] = useState(0)
-  const [advantageShuffling, setAdvantageShuffling] = useState(false)
-  const [advantagePaused, setAdvantagePaused] = useState(false)
-  const [advantageInView, setAdvantageInView] = useState(false)
   const [activeScene, setActiveScene] = useState(homeScenes[0].id)
   const [quickHandoffComplete, setQuickHandoffComplete] = useState(false)
   const [activeService, setActiveService] = useState(0)
   const [activeMembershipFeature, setActiveMembershipFeature] = useState(0)
-  const advantageShuffleTimer = useRef(null)
   const heroSlideExitTimer = useRef(null)
   const activeHeroSlide = heroSlides[activeSlide]
   const heroHeading = activeHeroSlide.heading.join(' ')
   const heroHeadingLength = heroHeading.length
-  const activeAdvantageCard = advantages[activeAdvantage]
-  const ActiveAdvantageIcon = activeAdvantageCard.icon
   const activeMetricData = statistics[activeMetric]
   const ActiveMetricIcon = activeMetricData.icon
   const activeServiceData = services[activeService]
@@ -323,29 +293,6 @@ export const HomePage = () => {
     heroSlideExitTimer.current = window.setTimeout(() => setLeavingSlide(null), 900)
   }, [activeSlide])
 
-  const shuffleAdvantage = useCallback((direction = 1) => {
-    if (advantageShuffling) return
-    const nextIndex = (activeAdvantage + direction + advantages.length) % advantages.length
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setActiveAdvantage(nextIndex)
-      return
-    }
-    setAdvantageShuffling(true)
-    advantageShuffleTimer.current = window.setTimeout(() => {
-      setActiveAdvantage(nextIndex)
-      setAdvantageShuffling(false)
-      advantageShuffleTimer.current = null
-    }, 440)
-  }, [activeAdvantage, advantageShuffling])
-
-  useEffect(() => {
-    if (!advantageInView || advantagePaused || advantageShuffling || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const timer = window.setTimeout(() => shuffleAdvantage(1), 2000)
-    return () => window.clearTimeout(timer)
-  }, [activeAdvantage, advantageInView, advantagePaused, advantageShuffling, shuffleAdvantage])
-
-  useEffect(() => () => window.clearTimeout(advantageShuffleTimer.current), [])
-
   useEffect(() => () => window.clearTimeout(heroSlideExitTimer.current), [])
 
   useEffect(() => {
@@ -359,30 +306,6 @@ export const HomePage = () => {
       ? new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting), { threshold: 0.15 })
       : null
     observer?.observe(hero)
-    updateVisibility()
-    window.addEventListener('scroll', updateVisibility, { passive: true })
-    window.addEventListener('resize', updateVisibility, { passive: true })
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('scroll', updateVisibility)
-      window.removeEventListener('resize', updateVisibility)
-    }
-  }, [])
-
-  useEffect(() => {
-    const deck = pageRef.current?.querySelector('.home-advantage-deck')
-    if (!deck) {
-      setAdvantageInView(true)
-      return undefined
-    }
-    const updateVisibility = () => {
-      const bounds = deck.getBoundingClientRect()
-      setAdvantageInView(bounds.bottom > 0 && bounds.top < window.innerHeight)
-    }
-    const observer = 'IntersectionObserver' in window
-      ? new IntersectionObserver(([entry]) => setAdvantageInView(entry.isIntersecting), { threshold: 0.15 })
-      : null
-    observer?.observe(deck)
     updateVisibility()
     window.addEventListener('scroll', updateVisibility, { passive: true })
     window.addEventListener('resize', updateVisibility, { passive: true })
@@ -519,7 +442,7 @@ export const HomePage = () => {
           {heroSlides.map((slide, index) => (
             <div
               className={`home-hero__photo${index === activeSlide ? ' is-active' : ''}${index === leavingSlide ? ' is-leaving' : ''}`}
-              style={{ backgroundImage: `url(${slide.image})` }}
+              style={{ backgroundImage: `url("${slide.image}")` }}
               key={slide.eyebrow}
               aria-hidden="true"
             />
@@ -592,7 +515,7 @@ export const HomePage = () => {
         <section id="home-scene-actions" className="home-quick home-scene home-reveal" aria-label="Quick actions">
           <div className="home-shell home-quick__content">
             <div className={`home-quick__handoff${quickHandoffComplete ? ' is-arrived' : ''}`}
-              style={{ backgroundImage: `url(${activeHeroSlide.image})` }} aria-hidden="true" />
+              style={{ backgroundImage: `url("${activeHeroSlide.image}")` }} aria-hidden="true" />
             <SectionHeading eyebrow="Everyday banking" title="The essentials, within reach"
               description="Find a simple next step for your money and your membership." />
             <div className="home-quick__grid">
@@ -664,8 +587,7 @@ export const HomePage = () => {
                   <path className="home-growth__line" pathLength="1" d="M0 172 C50 169 62 156 112 161 S175 139 225 145 S290 112 337 123 S403 92 451 99 S530 48 600 18" fill="none" stroke="#D4A735" strokeWidth="4" strokeLinecap="round" />
                   <circle className="home-growth__point" cx="600" cy="18" r="7" fill="#D4A735" />
                 </svg>
-                <img className="home-growth__dashboard" src={digitalDashboardImage} alt="Illustrative MMOCCUL digital banking dashboard preview" loading="lazy" decoding="async" />
-                <span className="home-growth__dashboard-caption">Illustrative digital banking dashboard</span>
+                <img className="home-growth__dashboard" src={appPhoneImage} alt="MMOCCUL mobile banking app displayed on a smartphone" loading="lazy" decoding="async" />
                 <span className="home-growth__axis">Membership growth · illustrative</span>
               </div>
             </div>
@@ -810,45 +732,6 @@ export const HomePage = () => {
           </div>
         </section>
 
-        <section id="home-scene-advantage" className="home-advantage home-section home-scene">
-          <div className="home-shell">
-            <SectionHeading eyebrow="The MMOCCUL difference" title="The MMOCCUL Advantage"
-              description="A personal approach to finance, backed by the strength of a cooperative." reveal={false} />
-            <div className={`home-advantage-deck${advantageShuffling ? ' is-shuffling' : ''}`}
-              onMouseEnter={() => setAdvantagePaused(true)} onMouseLeave={() => setAdvantagePaused(false)}
-              onFocus={() => setAdvantagePaused(true)} onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setAdvantagePaused(false)
-              }}>
-              <article className="home-advantage-card" aria-live="polite" aria-label={`${activeAdvantageCard.title}. ${activeAdvantageCard.description}`}>
-                <span className="home-advantage-card__index">0{activeAdvantage + 1}<i />0{advantages.length}</span>
-                <span className="home-advantage-card__icon"><ActiveAdvantageIcon size={28} strokeWidth={1.7} /></span>
-                <span className="home-advantage-card__eyebrow">The MMOCCUL difference</span>
-                <h3>{activeAdvantageCard.title}</h3><p>{activeAdvantageCard.description}</p>
-                <span className="home-advantage-card__rule" aria-hidden="true"><i style={{ '--advantage-progress': `${((activeAdvantage + 1) / advantages.length) * 100}%` }} /></span>
-              </article>
-              <div className="home-advantage-deck__controls">
-                <span aria-live="polite">Advantage {activeAdvantage + 1} of {advantages.length}</span>
-                <div>
-                  <button type="button" aria-label="Show previous advantage" onClick={() => shuffleAdvantage(-1)}><ChevronLeft size={18} /></button>
-                  <button type="button" aria-label="Show next advantage" onClick={() => shuffleAdvantage(1)}><ChevronRight size={18} /></button>
-                </div>
-              </div>
-            </div>
-            <div className="home-security-strip home-reveal">
-              <img className="home-security-strip__crest" src={cobacCrestImage} alt="COBAC gold security crest" loading="lazy" decoding="async" />
-              <div className="home-security-strip__copy">
-                <strong>COBAC Licensed · Secure · Built for Members</strong>
-                <div>
-                  <span><Check size={14} /> Safe &amp; Secure</span>
-                  <span><Check size={14} /> Data Protection</span>
-                  <span><Check size={14} /> Your Trust, Our Priority</span>
-                </div>
-              </div>
-              <img className="home-security-strip__shield" src={financialShieldImage} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </section>
-
         <section id="home-scene-mobile" className={`home-mobile home-section home-scene home-reveal${activeScene === homeScenes[8].id ? ' is-current' : ''}`}>
           <div className="home-shell">
             <div className="home-mobile__panel">
@@ -869,7 +752,7 @@ export const HomePage = () => {
                 </div>
               </div>
               <div className="home-mobile__visual home-reveal" style={{ '--home-delay': '120ms' }}>
-                <img className="home-mobile__app-showcase" src={appPhoneImage} alt="MMOCCUL mobile banking app with account balance, quick transfers, secure banking, instant alerts, smart insights, and 24/7 support" loading="lazy" decoding="async" />
+                <img className="home-mobile__app-showcase" src={phoneGirlImage} alt="Member using the MMOCCUL online banking app on a smartphone" loading="lazy" decoding="async" />
                 <span className="home-mobile__badge"><ShieldCheck size={17} /> Banking made convenient</span>
               </div>
             </div>
@@ -950,37 +833,6 @@ export const HomePage = () => {
                   <ChevronRight size={20} />
                 </button>
               </div>
-            </div>
-            <div className="home-membership-family home-reveal">
-              <div className="home-membership-family__visual">
-                <img src={memberCoupleImage} alt="A couple in matching MMOCCUL attire" loading="lazy" decoding="async" />
-              </div>
-              <div className="home-membership-family__copy">
-                <span className="home-heading__eyebrow">Join the MMOCCUL family</span>
-                <h3>Banking that grows with your family</h3>
-                <p>Build your future with a member-owned cooperative that supports families, savings goals, and shared progress.</p>
-                <Link to="/create-account" className="home-button home-button--blue">Become a Member <ArrowRight size={16} /></Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="home-scene-testimonials" className="home-testimonials home-section home-scene home-reveal">
-          <div className="home-shell">
-            <SectionHeading eyebrow="Member voices" title="Trusted by Thousands of Members"
-              description="We’re preparing verified member stories to share here—with their permission." />
-            <div className="home-testimonial-grid">
-              {testimonialPlaceholders.map(({ initials, role, quote }, index) => (
-                <article className="home-testimonial-card home-reveal" key={index} style={{ '--home-delay': `${index * 70}ms` }}>
-                  <span className="home-testimonial-card__quote-mark" aria-hidden="true">“</span>
-                  <p>{quote}</p>
-                  <div className="home-testimonial-card__member">
-                    <span className="home-testimonial-card__avatar">{initials}</span>
-                    <span><strong>{role}</strong><small>Story coming soon</small></span>
-                    <span className="home-testimonial-card__placeholder">Placeholder</span>
-                  </div>
-                </article>
-              ))}
             </div>
           </div>
         </section>

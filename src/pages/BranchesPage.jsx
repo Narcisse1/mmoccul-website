@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -6,6 +6,8 @@ import {
   Banknote,
   Building2,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   FileCheck2,
   MapPin,
@@ -54,20 +56,75 @@ export const BranchesPage = () => {
   const [search, setSearch] = useState('')
   const [selectedCity, setSelectedCity] = useState('All')
   const [selectedBranchId, setSelectedBranchId] = useState(3)
+  const [activeBranchId, setActiveBranchId] = useState(3)
+  const [swipeDirection, setSwipeDirection] = useState('next')
+  const [swipePhase, setSwipePhase] = useState('idle')
+  const swipeStartX = useRef(null)
+  const swipeTimer = useRef(null)
   const selectedBranch = branches.find((branch) => branch.id === selectedBranchId)
   const cities = useMemo(() => [...new Set(branches.map((branch) => branch.city))], [])
-  const filteredBranches = branches.filter((branch) => {
-    const matchesCity = selectedCity === 'All' || branch.city === selectedCity
+  const filteredBranches = useMemo(() => {
     const term = search.trim().toLocaleLowerCase()
-    const matchesSearch = !term || `${branch.name} ${branch.address} ${branch.city}`.toLocaleLowerCase().includes(term)
-    return matchesCity && matchesSearch
-  })
+    return branches.filter((branch) => {
+      const matchesCity = selectedCity === 'All' || branch.city === selectedCity
+      const matchesSearch = !term || `${branch.name} ${branch.address} ${branch.city}`.toLocaleLowerCase().includes(term)
+      return matchesCity && matchesSearch
+    })
+  }, [search, selectedCity])
+  const activeBranchIndex = Math.max(0, filteredBranches.findIndex((branch) => branch.id === activeBranchId))
+  const activeBranch = filteredBranches[activeBranchIndex]
 
   useHeroParallax(pageRef)
   usePointerAtmosphere(pageRef)
-  useRevealOnScroll(pageRef, '.branches-reveal')
+  useRevealOnScroll(pageRef, '.branches-reveal', filteredBranches.map((branch) => branch.id).join(':'))
 
-  const focusBranch = (branch) => setSelectedBranchId(branch.id)
+  useEffect(() => {
+    if (!filteredBranches.length || filteredBranches.some((branch) => branch.id === activeBranchId)) return
+    setActiveBranchId(filteredBranches[0].id)
+    setSelectedBranchId(filteredBranches[0].id)
+  }, [activeBranchId, filteredBranches])
+
+  useEffect(() => () => window.clearTimeout(swipeTimer.current), [])
+
+  const focusBranch = (branch) => {
+    setSelectedBranchId(branch.id)
+    if (filteredBranches.some((visibleBranch) => visibleBranch.id === branch.id)) setActiveBranchId(branch.id)
+  }
+
+  const showBranch = (index, direction = 'next') => {
+    if (!filteredBranches.length || swipePhase !== 'idle') return
+    const nextIndex = (index + filteredBranches.length) % filteredBranches.length
+    const nextBranch = filteredBranches[nextIndex]
+    if (nextBranch.id === activeBranchId) return
+    setSwipeDirection(direction)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActiveBranchId(nextBranch.id)
+      setSelectedBranchId(nextBranch.id)
+      return
+    }
+
+    setSwipePhase('exit')
+    swipeTimer.current = window.setTimeout(() => {
+      setActiveBranchId(nextBranch.id)
+      setSelectedBranchId(nextBranch.id)
+      setSwipePhase('enter')
+      swipeTimer.current = window.setTimeout(() => setSwipePhase('idle'), 440)
+    }, 220)
+  }
+
+  const handleSwipeStart = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    swipeStartX.current = event.clientX
+  }
+
+  const handleSwipeEnd = (event) => {
+    if (swipeStartX.current === null) return
+    const distance = event.clientX - swipeStartX.current
+    swipeStartX.current = null
+    if (Math.abs(distance) < 48 || filteredBranches.length < 2) return
+    const direction = distance < 0 ? 'next' : 'previous'
+    showBranch(activeBranchIndex + (direction === 'next' ? 1 : -1), direction)
+  }
 
   return (
     <div className="branches-page" ref={pageRef}>
@@ -141,23 +198,35 @@ export const BranchesPage = () => {
             </div>
 
             {filteredBranches.length > 0 ? (
-              <div className="branches-grid">
-                {filteredBranches.map((branch, index) => (
-                  <article className={`branch-card branches-reveal${branch.headOffice ? ' branch-card--head-office' : ''}`} key={branch.id} style={{ '--branches-delay': `${(index % 3) * 55}ms` }}>
+              <div className={`branches-carousel branches-reveal branches-carousel--${swipeDirection}`} role="region" aria-label="MMOCCUL branch locations" aria-roledescription="carousel">
+                <div
+                  className="branches-carousel__stage"
+                  onPointerDown={handleSwipeStart}
+                  onPointerUp={handleSwipeEnd}
+                  onPointerCancel={() => { swipeStartX.current = null }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowRight') showBranch(activeBranchIndex + 1, 'next')
+                    if (event.key === 'ArrowLeft') showBranch(activeBranchIndex - 1, 'previous')
+                  }}
+                  tabIndex={0}
+                  aria-label="Swipe or use the arrow keys to browse branches"
+                >
+                  <article className={`branch-card${activeBranch.headOffice ? ' branch-card--head-office' : ''}${activeBranch.id === selectedBranchId ? ' branch-card--selected' : ''}${swipePhase !== 'idle' ? ` branch-card--${swipePhase}` : ''}`} key={activeBranch.id} role="group" aria-roledescription="slide" aria-label={`Branch ${activeBranchIndex + 1} of ${filteredBranches.length}`}>
                     <div className="branch-card__top">
                       <span className="branch-card__icon"><MapPin size={19} /></span>
-                      {branch.headOffice && <span className="branch-card__badge"><ShieldCheck size={12} /> Head Office</span>}
-                      {!branch.headOffice && <span className="branch-card__number">{String(branch.id).padStart(2, '0')}</span>}
+                      {activeBranch.headOffice && <span className="branch-card__badge"><ShieldCheck size={12} /> Head Office</span>}
+                      {!activeBranch.headOffice && <span className="branch-card__number">{String(activeBranch.id).padStart(2, '0')}</span>}
                     </div>
-                    <h3><Link to={`/branches/${branch.slug}`}>{branch.name}</Link></h3>
+                    <span className="branch-card__eyebrow">MMOCCUL branch</span>
+                    <h3><Link to={`/branches/${activeBranch.slug}`}>{activeBranch.name}</Link></h3>
                     <div className="branch-card__info">
                       <div className="branch-card__row">
                         <MapPin size={15} />
-                        <span>{branch.address}</span>
+                        <span>{activeBranch.address}</span>
                       </div>
                       <div className="branch-card__row">
                         <Phone size={15} />
-                        <a href={`tel:${branchPhone(branch.phone)}`}>+237 {branch.phone}</a>
+                        <a href={`tel:${branchPhone(activeBranch.phone)}`}>+237 {activeBranch.phone}</a>
                       </div>
                       <div className="branch-card__row">
                         <Clock3 size={15} />
@@ -165,13 +234,40 @@ export const BranchesPage = () => {
                       </div>
                     </div>
                     <div className="branch-card__actions">
-                      <a href={`tel:${branchPhone(branch.phone)}`} className="branch-card__call"><Phone size={14} /> Call</a>
-                      <a href={branchDirectionsUrl(branch)} target="_blank" rel="noopener noreferrer" className="branch-card__directions"><MapPin size={14} /> Get Directions <ArrowUpRight size={13} /></a>
-                      <button type="button" className="branch-card__map" onClick={() => focusBranch(branch)} aria-label={`Show ${branch.name} on map`}>Map</button>
+                      <a href={`tel:${branchPhone(activeBranch.phone)}`} className="branch-card__call"><Phone size={14} /> Call</a>
+                      <a href={branchDirectionsUrl(activeBranch)} target="_blank" rel="noopener noreferrer" className="branch-card__directions"><MapPin size={14} /> Get Directions <ArrowUpRight size={13} /></a>
+                      <button type="button" className="branch-card__map" onClick={() => focusBranch(activeBranch)} aria-label={`Show ${activeBranch.name} on map`} aria-pressed={activeBranch.id === selectedBranchId}>Map</button>
                     </div>
-                    <Link to={`/branches/${branch.slug}`} className="branch-card__details">Branch details <ArrowRight size={13} /></Link>
+                    <Link to={`/branches/${activeBranch.slug}`} className="branch-card__details">Branch details <ArrowRight size={13} /></Link>
                   </article>
-                ))}
+                </div>
+                <div className="branches-carousel__controls" aria-label="Branch carousel controls">
+                  <span className="branches-carousel__count" aria-live="polite">
+                    <strong>{String(activeBranchIndex + 1).padStart(2, '0')}</strong>
+                    <i />
+                    {String(filteredBranches.length).padStart(2, '0')} branches
+                  </span>
+                  <div className="branches-carousel__dots" aria-label="Choose a branch">
+                    {filteredBranches.map((branch, index) => (
+                      <button
+                        type="button"
+                        key={branch.id}
+                        className={index === activeBranchIndex ? 'is-active' : ''}
+                        aria-label={`Show branch ${index + 1}: ${branch.name}`}
+                        aria-current={index === activeBranchIndex ? 'step' : undefined}
+                        onClick={() => showBranch(index, index >= activeBranchIndex ? 'next' : 'previous')}
+                      />
+                    ))}
+                  </div>
+                  <div className="branches-carousel__arrows">
+                    <button type="button" aria-label="Show previous branch" onClick={() => showBranch(activeBranchIndex - 1, 'previous')}>
+                      <ChevronLeft size={19} />
+                    </button>
+                    <button type="button" aria-label="Show next branch" onClick={() => showBranch(activeBranchIndex + 1, 'next')}>
+                      <ChevronRight size={19} />
+                    </button>
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="branches-empty">
