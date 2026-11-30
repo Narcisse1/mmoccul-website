@@ -22,6 +22,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa'
 import { Header } from '../sections/Header'
 import { Footer } from '../sections/Footer'
+import { CommunityBranchesSection } from '../sections/CommunityBranchesSection'
 import { useHeroParallax } from '../hooks/useHeroParallax'
 import { usePointerAtmosphere } from '../hooks/usePointerAtmosphere'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
@@ -31,12 +32,10 @@ import mobileImage from '../assets/assets3/mobile_banking.png'
 import savingsImage from '../assets/assets3/savings.png'
 import serviceImage from '../assets/assets3/customer_service.png'
 import toolboxImage from '../assets/assets4/optimized/toolbox.png'
-import cameroonBranchMapImage from '../assets/assets4/optimized/cameroon-branches.png'
 import financialShieldImage from '../assets/assets4/optimized/security-shield.png'
 import appPhoneImage from '../assets/assets4/Modern Banking App Smartphone Mockup.png'
 import debitCardImage from '../assets/assets4/Blue Bank Card Mockup.png'
 import appManImage from '../assets/assets4/Friendly Banker Promoting Mobile Banking.png'
-import cameroonRegionMapImage from '../assets/assets4/service-icons/Cameroon Blue Regional Map.png'
 import serviceBillPaymentsImage from '../assets/assets4/service-icons/Bills Paid, Dreams Made Real.png'
 import serviceFixedDepositImage from '../assets/assets4/service-icons/Happy Couple Exploring Gold Investment.png'
 import serviceSalaryImage from '../assets/assets4/service-icons/Salary Credited at Mmockmbie.png'
@@ -149,24 +148,6 @@ const membershipBenefits = [
   { title: 'Secure Banking', description: 'Your security and trust are our priority.', icon: ShieldCheck, image: financialShieldImage, cta: 'Learn More', to: '/about' },
 ]
 
-const branchMapPoints = [
-  { id: 1, x: 41.5, y: 73.5 },
-  { id: 2, x: 48.5, y: 73.8 },
-  { id: 3, x: 44.5, y: 79 },
-  { id: 4, x: 14.5, y: 79 },
-  { id: 5, x: 21, y: 82.5 },
-  { id: 6, x: 26, y: 66 },
-  { id: 7, x: 20.5, y: 64.7 },
-  { id: 8, x: 6.8, y: 74.6 },
-  { id: 9, x: 27.5, y: 67.7 },
-  { id: 10, x: 10, y: 69 },
-  { id: 11, x: 67, y: 77.2 },
-  { id: 12, x: 25, y: 70.4 },
-  { id: 13, x: 20, y: 90.5 },
-]
-
-const featuredBranchIds = [3, 4, 7, 12]
-
 const homeScenes = [
   { id: 'home-scene-hero', label: 'Welcome' },
   { id: 'home-scene-actions', label: 'Quick actions' },
@@ -253,7 +234,6 @@ export const HomePage = () => {
   }, [])
   const [counters, setCounters] = useState(statistics.map(() => 0))
   const [activeMetric, setActiveMetric] = useState(0)
-  const [selectedBranchId, setSelectedBranchId] = useState(3)
   const [activeSlide, setActiveSlide] = useState(0)
   const [leavingSlide, setLeavingSlide] = useState(null)
   const [heroTransitionDirection, setHeroTransitionDirection] = useState(1)
@@ -594,81 +574,7 @@ export const HomePage = () => {
           </div>
         </section>
 
-        <section id="home-scene-branches" className={`home-branches home-section home-scene home-reveal${activeScene === homeScenes[4].id ? ' is-current' : ''}`}>
-          <div className="home-shell">
-            <SectionHeading eyebrow="Here for your community" title="Closer to you, across Cameroon"
-              description="Explore our 13 branch locations and find the team nearest to you." />
-            <div className="home-branches__layout">
-              <div className="home-branches__map" role="group" aria-label="Illustrated map of Cameroon showing 13 MMOCCUL branches">
-                <div className="home-branches__map-glow" aria-hidden="true" />
-                <div className="home-branches__map-art">
-                  <img src={cameroonRegionMapImage} alt="" aria-hidden="true" />
-                  {branchMapPoints.map(({ id, x, y }, index) => {
-                    const branch = branches.find((item) => item.id === id)
-                    if (!branch) return null
-                    return (
-                      <button
-                        type="button"
-                        key={id}
-                        className={`home-branch-pin${selectedBranchId === id ? ' is-selected' : ''}`}
-                        style={{ '--pin-x': `${x}%`, '--pin-y': `${y}%`, '--pin-delay': `${index * 100}ms` }}
-                        onClick={() => setSelectedBranchId(id)}
-                        aria-label={`Select ${branch.name}`}
-                        aria-pressed={selectedBranchId === id}
-                      >
-                        <MapPin size={18} fill="currentColor" strokeWidth={2.5} />
-                      </button>
-                    )
-                  })}
-                </div>
-                <span className="home-branches__map-label"><MapPin size={13} /> MMOCCUL · Cameroon</span>
-                <span className="home-branches__map-caption"><span>{String(branches.length).padStart(2, '0')}</span> branches nationwide</span>
-              </div>
-              <div className="home-branches__aside">
-                <div className="home-branches__details" aria-live="polite">
-                  {(() => {
-                    const branch = branches.find((item) => item.id === selectedBranchId) || branches[0]
-                    return (
-                      <>
-                        <span className="home-branches__eyebrow"><Building2 size={15} /> Selected branch</span>
-                        <h3>{branch.name}</h3>
-                        <p><MapPin size={15} /> {branch.address}</p>
-                        <Link className="home-branches__details-link" to={`/branches/${branch.slug}`}>View branch details <ArrowRight size={15} /></Link>
-                      </>
-                    )
-                  })()}
-                </div>
-                <figure className="home-branches__map-preview home-reveal" style={{ '--home-delay': '100ms' }}>
-                  <img src={cameroonBranchMapImage} alt="MMOCCUL branch locations across Cameroon" loading="lazy" decoding="async" />
-                  <figcaption>Visit a branch near you</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div className="home-branch-cards" aria-label="Featured MMOCCUL branches">
-              {featuredBranchIds.map((id, index) => {
-                const branch = branches.find((item) => item.id === id)
-                if (!branch) return null
-                return (
-                  <Link
-                    className={`home-branch-card${selectedBranchId === id ? ' is-selected' : ''}`}
-                    to={`/branches/${branch.slug}`}
-                    key={branch.id}
-                    style={{ '--branch-card-delay': `${index * 75}ms` }}
-                    onMouseEnter={() => setSelectedBranchId(branch.id)}
-                    onFocus={() => setSelectedBranchId(branch.id)}
-                  >
-                    <span className="home-branch-card__visual" aria-hidden="true">
-                      <Building2 className="home-branch-card__building" size={25} />
-                      <MapPin className="home-branch-card__pin" size={14} fill="currentColor" />
-                    </span>
-                    <span className="home-branch-card__copy"><strong>{branch.city}</strong><small>{branch.headOffice ? 'Head office' : branch.name.replace(`${branch.city} – `, '').replace(' Branch', ' branch')}</small></span>
-                    <ArrowUpRight className="home-branch-card__arrow" size={16} />
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </section>
+        <CommunityBranchesSection isCurrent={activeScene === homeScenes[4].id} />
 
         <section id="home-scene-services" ref={servicesSectionRef} className={`home-services home-section home-scene${activeScene === homeScenes[5].id ? ' is-current' : ''}`} aria-labelledby="home-services-title">
           <div className="home-services__sticky">

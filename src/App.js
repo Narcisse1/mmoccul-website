@@ -9,6 +9,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { LatestNewsPage } from './pages/LatestNewsPage';
 import { NewsDetailPage } from './pages/NewsDetailPage';
+import { CommunityPage } from './pages/CommunityPage';
 
 import CardsPage from './pages/CardsPage';
 import ScrollToTop from './components/ScrollToTop';
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/latest-news" element={<LatestNewsPage />} />
             <Route path="/latest-news/:newsId" element={<NewsDetailPage />} />
+            <Route path="/community" element={<CommunityPage />} />
             <Route path="/cards" element={<CardsPage />} />
             <Route path="/careers" element={<CareersPage />} />
           </Routes>

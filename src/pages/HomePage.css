@@ -9492,6 +9492,72 @@ html.home-snap-enabled {
   transform: translate(3px, -2px);
 }
 
+.home-branches__contact {
+  display: grid;
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.home-branches__contact-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 11px;
+}
+
+.home-branches__contact-row > svg {
+  flex: 0 0 auto;
+  color: #f0d27d;
+}
+
+.home-branches__contact-row > span {
+  display: grid;
+  gap: 3px;
+}
+
+.home-branches__contact-row small {
+  color: rgba(255, 255, 255, .58);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.home-branches__contact-row a,
+.home-branches__contact-row strong {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.home-branches__contact-row a:hover {
+  color: #f0d27d;
+}
+
+.home-branches__directions-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  color: #f0d27d;
+  font-size: 10px;
+  font-weight: 700;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.home-branches__directions-link:hover {
+  border-color: rgba(240, 210, 125, .65);
+  background: rgba(240, 210, 125, .08);
+}
+
 .home-branch-cards {
   position: relative;
   z-index: 1;
