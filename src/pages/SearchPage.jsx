@@ -35,7 +35,7 @@ export const SearchPage = () => {
       id: b.id,
       title: b.name,
       description: b.address,
-      route: '/branches',
+      route: `/branches/${b.slug}`,
     }))
   }, [])
 

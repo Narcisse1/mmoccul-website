@@ -19,9 +19,10 @@ const branchMapPoints = [
   { id: 11, x: 67, y: 77.2 },
   { id: 12, x: 25, y: 70.4 },
   { id: 13, x: 20, y: 90.5 },
+  { id: 14, x: 10.5, y: 76 },
 ]
 
-const featuredBranchIds = [3, 4, 7, 12]
+const featuredBranchIds = [3, 4, 7, 12, 14]
 
 export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails = false }) => {
   const [selectedBranchId, setSelectedBranchId] = useState(3)
@@ -36,10 +37,10 @@ export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails
         <div className="home-heading home-heading--center home-reveal">
           <span className="home-heading__eyebrow">Here for your community</span>
           <h2 id="community-branches-title">Closer to you, across Cameroon</h2>
-          <p>Explore our 13 branch locations and find the team nearest to you.</p>
+          <p>Explore our current branch locations, plus our upcoming Douala Akwa branch.</p>
         </div>
         <div className="home-branches__layout">
-          <div className="home-branches__map" role="group" aria-label="Illustrated map of Cameroon showing 13 MMOCCUL branches">
+          <div className="home-branches__map" role="group" aria-label={`Illustrated map of Cameroon showing ${branches.length} MMOCCUL branch locations, including Limbe`}>
             <div className="home-branches__map-glow" aria-hidden="true" />
             <div className="home-branches__map-art">
               <img src={cameroonRegionMapImage} alt="" aria-hidden="true" />
@@ -50,10 +51,10 @@ export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails
                   <button
                     type="button"
                     key={id}
-                    className={`home-branch-pin${selectedBranchId === id ? ' is-selected' : ''}`}
+                    className={`home-branch-pin${branch.openingYear ? ' home-branch-pin--upcoming' : ''}${selectedBranchId === id ? ' is-selected' : ''}`}
                     style={{ '--pin-x': `${x}%`, '--pin-y': `${y}%`, '--pin-delay': `${index * 100}ms` }}
                     onClick={() => setSelectedBranchId(id)}
-                    aria-label={`Select ${branch.name}`}
+                    aria-label={`Select ${branch.name}${branch.openingYear ? `, opening in ${branch.openingYear}` : ''}`}
                     aria-pressed={selectedBranchId === id}
                   >
                     <MapPin size={18} fill="currentColor" strokeWidth={2.5} />
@@ -62,7 +63,7 @@ export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails
               })}
             </div>
             <span className="home-branches__map-label"><MapPin size={13} /> MMOCCUL · Cameroon</span>
-            <span className="home-branches__map-caption"><span>{String(branches.length).padStart(2, '0')}</span> branches nationwide</span>
+            <span className="home-branches__map-caption"><span>{String(branches.length).padStart(2, '0')}</span> branch locations</span>
           </div>
           <div className="home-branches__aside">
             <div className={`home-branches__details${showContactDetails ? ' home-branches__details--contact' : ''}`} aria-live="polite">
@@ -72,16 +73,19 @@ export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails
                   <>
                     <span className="home-branches__eyebrow"><Building2 size={15} /> Selected branch</span>
                     <h3>{branch.name}</h3>
+                    {branch.openingYear && <span className="home-branches__upcoming">Opening in {branch.openingYear}</span>}
                     <p><MapPin size={15} /> {branch.address}</p>
                     {showContactDetails && (
                       <div className="home-branches__contact">
-                        <div className="home-branches__contact-row">
-                          <Phone size={15} aria-hidden="true" />
-                          <span><small>Call this branch</small><a href={`tel:${branchPhone(branch.phone)}`}>+237 {branch.phone}</a></span>
-                        </div>
+                        {branch.phone && (
+                          <div className="home-branches__contact-row">
+                            <Phone size={15} aria-hidden="true" />
+                            <span><small>Call this branch</small><a href={`tel:${branchPhone(branch.phone)}`}>+237 {branch.phone}</a></span>
+                          </div>
+                        )}
                         <div className="home-branches__contact-row">
                           <Clock3 size={15} aria-hidden="true" />
-                          <span><small>Opening hours</small><strong>Mon–Fri, 8:00am – 5:00pm</strong></span>
+                          <span><small>Opening hours</small><strong>Mon–Sat, 8:00am – 4:30pm</strong></span>
                         </div>
                         <a className="home-branches__directions-link" href={branchDirectionsUrl(branch)} target="_blank" rel="noopener noreferrer">
                           <MapPin size={14} /> Get directions <ArrowUpRight size={13} />
@@ -95,7 +99,10 @@ export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails
             </div>
             <figure className="home-branches__map-preview home-reveal" style={{ '--home-delay': '100ms' }}>
               <img src={cameroonBranchMapImage} alt="MMOCCUL branch locations across Cameroon" loading="lazy" decoding="async" />
-              <figcaption>Visit a branch near you</figcaption>
+              <figcaption>
+                <span>Visit a branch near you</span>
+                <small>{branches.length} branch locations</small>
+              </figcaption>
             </figure>
           </div>
         </div>
@@ -116,7 +123,7 @@ export const CommunityBranchesSection = ({ isCurrent = false, showContactDetails
                   <Building2 className="home-branch-card__building" size={25} />
                   <MapPin className="home-branch-card__pin" size={14} fill="currentColor" />
                 </span>
-                <span className="home-branch-card__copy"><strong>{branch.city}</strong><small>{branch.headOffice ? 'Head office' : branch.name.replace(`${branch.city} – `, '').replace(' Branch', ' branch')}</small></span>
+                <span className="home-branch-card__copy"><strong>{branch.city}</strong><small>{branch.openingYear ? `Opening ${branch.openingYear}` : branch.headOffice ? 'Head office' : branch.name.replace(`${branch.city} – `, '').replace(' Branch', ' branch')}</small></span>
                 <ArrowUpRight className="home-branch-card__arrow" size={16} />
               </Link>
             )

@@ -26,7 +26,7 @@ import { CommunityBranchesSection } from '../sections/CommunityBranchesSection'
 import { useHeroParallax } from '../hooks/useHeroParallax'
 import { usePointerAtmosphere } from '../hooks/usePointerAtmosphere'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
-import { branches } from '../data/branches'
+import { branches, currentBranches } from '../data/branches'
 import communityImage from '../assets/assets3/community.png'
 import mobileImage from '../assets/assets3/mobile_banking.png'
 import savingsImage from '../assets/assets3/savings.png'
@@ -122,7 +122,7 @@ const quickActions = [
 
 const statistics = [
   { value: 26000, suffix: '+', label: 'Active members', icon: Users, detail: 'From 14 founding members in 2016 to a growing member-owned cooperative.' },
-  { value: branches.length, suffix: '+', label: 'Branches', icon: MapPin, detail: 'Local service points connect members with MMOCCUL support across Cameroon.' },
+  { value: branches.length, suffix: '+', label: 'Branches', icon: MapPin, detail: `${currentBranches.length} branches are currently operating, with a Douala Akwa branch coming soon.` },
   { value: 5000, suffix: '+', label: 'Loans disbursed', icon: Banknote, detail: 'Member-focused lending supports personal goals, small businesses, and communities.' },
   { value: 10, suffix: '', label: 'Years of service', icon: Clock3, detail: 'Serving members since 2016 with cooperative financial services.' },
   { value: 5, suffix: '+', label: 'Regions covered', icon: Building2, detail: 'A growing presence brings services to communities across multiple regions.' },

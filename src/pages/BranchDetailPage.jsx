@@ -76,6 +76,7 @@ export const BranchDetailPage = () => {
 
   const phone = branchPhone(branch.phone)
   const directions = branchDirectionsUrl(branch)
+  const isUpcoming = Boolean(branch.openingYear)
 
   const othersInCity = branches.filter((item) => item.city === branch.city && item.id !== branch.id)
   const otherBranches = [
@@ -92,12 +93,13 @@ export const BranchDetailPage = () => {
           <div className="branch-detail-hero__veil" aria-hidden="true" />
           <div className="branch-detail-shell branch-detail-hero__content">
             <Link to="/branches" className="branch-detail-back"><ArrowRight size={14} /> All Branches</Link>
-            <BranchKicker light>Our Branches</BranchKicker>
+            <BranchKicker light>{isUpcoming ? 'Upcoming Branch' : 'Our Branches'}</BranchKicker>
             {branch.headOffice && <span className="branch-detail-hero__badge"><ShieldCheck size={13} /> Head Office</span>}
+            {isUpcoming && <span className="branch-detail-hero__badge"><Clock3 size={13} /> Opening {branch.openingYear}</span>}
             <h1 id="branch-detail-title">{branch.name}</h1>
             <p>{branch.heroSubtitle}</p>
             <div className="branch-detail-hero__actions">
-              <a className="branch-detail-button branch-detail-button--gold" data-pointer-effect="magnetic" href={`tel:${phone}`}><Phone size={15} /> Call Branch ({branch.phone})</a>
+              <a className="branch-detail-button branch-detail-button--gold" data-pointer-effect="magnetic" href={`tel:${phone}`}><Phone size={15} /> {isUpcoming ? 'Call for Updates' : `Call Branch (${branch.phone})`}</a>
               <a className="branch-detail-button branch-detail-button--blue" href={directions} target="_blank" rel="noopener noreferrer"><MapPin size={15} /> Get Directions <ArrowUpRight size={14} /></a>
             </div>
             <div className="branch-detail-hero__trust">
@@ -112,8 +114,8 @@ export const BranchDetailPage = () => {
         <section className="branch-detail-overview branch-detail-section">
           <div className="branch-detail-shell branch-detail-overview__grid">
             <div className="branch-detail-overview__copy branch-detail-reveal">
-              <BranchKicker>Welcome to your local branch</BranchKicker>
-              <h2>Here for the financial needs of <em>{branch.city}.</em></h2>
+              <BranchKicker>{isUpcoming ? `Opening in ${branch.openingYear}` : 'Welcome to your local branch'}</BranchKicker>
+              <h2>{isUpcoming ? <>MMOCCUL is coming to <em>{branch.city}.</em></> : <>Here for the financial needs of <em>{branch.city}.</em></>}</h2>
               <p>{branch.overview}</p>
               <Link to="/services" className="branch-detail-text-link">Explore our services <ArrowRight size={15} /></Link>
             </div>
@@ -129,7 +131,7 @@ export const BranchDetailPage = () => {
             <div className="branch-detail-information__intro branch-detail-reveal">
               <BranchKicker>Plan your visit</BranchKicker>
               <h2>Branch details</h2>
-              <p>Contact or visit us during opening hours. Our team will be happy to guide you.</p>
+              <p>{isUpcoming ? `Call the ${branch.city} team for updates before planning a visit.` : 'Contact or visit us during opening hours. Our team will be happy to guide you.'}</p>
               <a className="branch-detail-button branch-detail-button--blue" href={directions} target="_blank" rel="noopener noreferrer">
                 Get Directions <ArrowUpRight size={15} />
               </a>
@@ -145,7 +147,7 @@ export const BranchDetailPage = () => {
               </div>
               <div className="branch-detail-information__row">
                 <span><Clock3 size={18} /></span>
-                <div><small>Opening hours</small><strong>Monday – Friday | 8:00am – 5:00pm</strong></div>
+                <div><small>Opening hours</small><strong>Monday – Saturday | 8:00am – 4:30pm</strong></div>
               </div>
               <div className="branch-detail-information__row">
                 <span><MessageCircle size={18} /></span>
@@ -159,11 +161,16 @@ export const BranchDetailPage = () => {
           <div className="branch-detail-shell">
             <div className="branch-detail-heading branch-detail-reveal">
               <BranchKicker>How we can help</BranchKicker>
-              <h2>Services available at this branch</h2>
+              <h2>{isUpcoming ? 'Services planned for this branch' : 'Services available at this branch'}</h2>
               <p>{branch.servicesSummary}</p>
             </div>
             <div className="branch-detail-services__grid">
-              {branchServices.map(({ title, icon: Icon }, index) => (
+              {isUpcoming ? (
+                <article className="branch-detail-service branch-detail-reveal">
+                  <span><Clock3 size={19} /></span>
+                  <strong>Details coming closer to opening</strong>
+                </article>
+              ) : branchServices.map(({ title, icon: Icon }, index) => (
                 <article className="branch-detail-service branch-detail-reveal" key={title} style={{ '--branch-detail-delay': `${(index % 4) * 50}ms` }}>
                   <span><Icon size={19} /></span>
                   <strong>{title}</strong>
@@ -177,9 +184,9 @@ export const BranchDetailPage = () => {
         <section className="branch-detail-directions branch-detail-section">
           <div className="branch-detail-shell branch-detail-directions__grid">
             <div className="branch-detail-directions__copy branch-detail-reveal">
-              <BranchKicker>How to get here</BranchKicker>
+              <BranchKicker>{isUpcoming ? `Planned ${branch.city} location` : 'How to get here'}</BranchKicker>
               <h2>Find us in <em>{branch.city}.</em></h2>
-              <p>We’re located at {branch.address}. Use the directions link to open this location in Google Maps and plan your visit.</p>
+              <p>{isUpcoming ? `The planned location is ${branch.address}. The branch is scheduled to open in ${branch.openingYear}.` : `We’re located at ${branch.address}. Use the directions link to open this location in Google Maps and plan your visit.`}</p>
               <a className="branch-detail-button branch-detail-button--blue" href={directions} target="_blank" rel="noopener noreferrer">
                 Get Directions <MapPin size={15} /> <ArrowUpRight size={14} />
               </a>
@@ -200,9 +207,9 @@ export const BranchDetailPage = () => {
         <section className="branch-detail-why branch-detail-section">
           <div className="branch-detail-shell">
             <div className="branch-detail-heading branch-detail-heading--light branch-detail-reveal">
-              <BranchKicker>Why visit MMOCCUL</BranchKicker>
-              <h2>Member-focused support, close to you</h2>
-              <p>Visit your local team for friendly guidance and access to cooperative financial services.</p>
+              <BranchKicker>{isUpcoming ? 'Preparing to serve Limbe' : 'Why visit MMOCCUL'}</BranchKicker>
+              <h2>{isUpcoming ? 'Member-focused support is coming closer' : 'Member-focused support, close to you'}</h2>
+              <p>{isUpcoming ? `Contact the ${branch.city} team for information ahead of the planned opening.` : 'Visit your local team for friendly guidance and access to cooperative financial services.'}</p>
             </div>
             <div className="branch-detail-why__grid">
               {branchReasons.map(({ title, description, icon: Icon }, index) => (
@@ -219,11 +226,11 @@ export const BranchDetailPage = () => {
         <section className="branch-detail-cta">
           <div className="branch-detail-cta__pattern" aria-hidden="true" />
           <div className="branch-detail-shell branch-detail-cta__inner branch-detail-reveal">
-            <BranchKicker light>We look forward to seeing you</BranchKicker>
-            <h2>Visit us today</h2>
+            <BranchKicker light>{isUpcoming ? `Opening in ${branch.openingYear}` : 'We look forward to seeing you'}</BranchKicker>
+            <h2>{isUpcoming ? `The ${branch.city} branch is on its way` : 'Visit us today'}</h2>
             <p>{branch.ctaText}</p>
             <div className="branch-detail-cta__actions">
-              <a className="branch-detail-button branch-detail-button--gold" data-pointer-effect="magnetic" href={`tel:${phone}`}><Phone size={15} /> Call Branch</a>
+              <a className="branch-detail-button branch-detail-button--gold" data-pointer-effect="magnetic" href={`tel:${phone}`}><Phone size={15} /> {isUpcoming ? 'Call for Updates' : 'Call Branch'}</a>
               <a className="branch-detail-button branch-detail-button--outline" href={directions} target="_blank" rel="noopener noreferrer"><MapPin size={15} /> Get Directions</a>
               <Link className="branch-detail-cta__link" to="/create-account">Become a Member <ArrowRight size={15} /></Link>
               <Link className="branch-detail-cta__link" to="/contact">Contact Customer Care <MessageCircle size={15} /></Link>

@@ -18,6 +18,7 @@ const footerLinks = [
   { label: 'Our services', to: '/services' },
   { label: 'Latest news', to: '/latest-news' },
   { label: 'Find a branch', to: '/branches' },
+  { label: 'Limbe branch', to: '/branches/limbe' },
   { label: 'Community branches', to: '/community' },
 ]
 

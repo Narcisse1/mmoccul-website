@@ -162,7 +162,7 @@ const translations = {
     emailUs: 'Email Us',
     workingHours: 'Working Hours',
     mondayFriday: 'Monday - Friday: 8:00 AM - 4:30 PM',
-    saturday: 'Saturday: 9:00 AM - 1:00 PM',
+    saturday: 'Saturday: 8:00 AM - 4:30 PM',
     sunday: 'Sunday: Closed',
     
     // Homepage
@@ -426,8 +426,8 @@ const translations = {
     phone: 'Téléphone',
     emailUs: 'Envoyez-nous un email',
     workingHours: 'Heures de travail',
-    mondayFriday: 'Lundi - Vendredi: 8h00 - 17h00',
-    saturday: 'Samedi: 9h00 - 13h00',
+    mondayFriday: 'Lundi - Vendredi: 8h00 - 16h30',
+    saturday: 'Samedi: 8h00 - 16h30',
     sunday: 'Dimanche: Fermé',
     
     // Homepage

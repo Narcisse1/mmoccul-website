@@ -9455,6 +9455,19 @@ html.home-snap-enabled {
   line-height: 1.2;
 }
 
+.home-branches__upcoming {
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 5px 9px;
+  border: 1px solid rgba(240, 210, 125, .32);
+  border-radius: 999px;
+  color: #f0d27d;
+  background: rgba(240, 210, 125, .1);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
 .home-branches__details p {
   display: flex;
   align-items: flex-start;
@@ -9562,7 +9575,7 @@ html.home-snap-enabled {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
@@ -9866,11 +9879,10 @@ html.home-snap-enabled {
   line-height: 1.4;
 }
 
-.home-branches__map-preview figcaption::after {
+.home-branches__map-preview figcaption small {
   display: block;
   margin-top: 3px;
   color: rgba(255, 255, 255, .65);
-  content: '13 branches nationwide';
   font-size: 8px;
   font-weight: 500;
 }
@@ -12005,6 +12017,10 @@ html.home-services-scroll {
 .home-page > main > #home-scene-branches .home-branch-pin:focus-visible,
 .home-page > main > #home-scene-branches .home-branch-pin.is-selected {
   color: var(--home-gold);
+}
+
+.home-page > main > #home-scene-branches .home-branch-pin--upcoming:not(.is-selected) {
+  color: #fff;
 }
 
 .home-page > main > #home-scene-actions .home-quick-card__icon.has-image {

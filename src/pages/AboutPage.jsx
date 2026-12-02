@@ -36,7 +36,7 @@ import './AboutPage.css'
 
 const impactStats = [
   { value: 26000, suffix: '+', label: 'Active members', icon: Users },
-  { value: branches.length, suffix: '+', label: 'Branches nationwide', icon: MapPin },
+  { value: branches.length, suffix: '+', label: 'Branches', icon: MapPin },
   { value: 5000, suffix: '+', label: 'Loans disbursed', icon: Banknote },
   { value: 10, suffix: '', label: 'Years of service', icon: Clock3 },
   { value: 5, suffix: '+', label: 'Regions covered', icon: Building2 },
@@ -76,7 +76,7 @@ const milestones = [
   {
     year: 'Growing across Cameroon',
     title: 'A wider branch network',
-    description: 'Our presence expanded to Douala, Bafoussam, Bamenda, Buea, Dschang, Kumba, Bertoua, and Kribi.',
+    description: 'Our presence expanded to Douala, Bafoussam, Bamenda, Buea, Dschang, Kumba, Bertoua, and Kribi. A Douala Akwa branch is coming soon.',
     icon: Building2,
   },
   {

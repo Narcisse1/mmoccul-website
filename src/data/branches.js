@@ -157,7 +157,21 @@ export const branches = [
     servicesSummary: 'Savings, loans, mobile banking, money transfers, and customer support.',
     ctaText: 'Visit the Kribi Branch for trusted financial services.',
   },
+  {
+    id: 14,
+    slug: 'limbe',
+    name: 'Limbe Branch',
+    address: 'Next to As a Man, Mile 1, Limbe',
+    phone: '680 15 13 07',
+    city: 'Limbe',
+    heroSubtitle: 'Serving members in Limbe and surrounding communities',
+    overview: 'Located next to As a Man, Mile 1, this branch serves members in Limbe and surrounding communities.',
+    servicesSummary: 'Savings, loans, mobile banking, money transfers, and member support.',
+    ctaText: 'Visit the Limbe branch for trusted financial services.',
+  },
 ]
+
+export const currentBranches = branches.filter((branch) => !branch.openingYear)
 
 export const branchPhone = (phone) => `+237${phone.replace(/\D/g, '')}`
 export const branchAddress = (branch) => `${branch.detailAddress || branch.address}, Cameroon`

@@ -20,7 +20,7 @@ const branchRegions = [
   { title: 'Littoral Region', cities: ['Douala'] },
   { title: 'West Region', cities: ['Bafoussam', 'Dschang'] },
   { title: 'North West Region', cities: ['Bamenda'] },
-  { title: 'South West Region', cities: ['Buea', 'Kumba', 'Mmockmbie'] },
+  { title: 'South West Region', cities: ['Buea', 'Kumba', 'Limbe', 'Mmockmbie'] },
   { title: 'East Region', cities: ['Bertoua'] },
   { title: 'South Region', cities: ['Kribi'] },
 ]
@@ -284,7 +284,7 @@ export const Header = () => {
                     <div className="site-mega-menu__intro">
                       <span className="site-mega-menu__eyebrow">Across Cameroon</span>
                       <h2>Find your nearest branch</h2>
-                      <p>Visit a local team for guidance and support with your financial services.</p>
+                      <p>Explore current branches and our upcoming Douala Akwa location.</p>
                       <RouterLink to="/branches" onClick={() => setBranchesDropdownOpen(false)} className="site-mega-menu__all">
                         View all branches <ArrowRight size={15} />
                       </RouterLink>

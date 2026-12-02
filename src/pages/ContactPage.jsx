@@ -27,7 +27,7 @@ const contactCards = [
     lines: [
       { label: '+237 675 95 27 41', href: 'tel:+237675952741' },
       { label: 'contact@mmoccul.com', href: 'mailto:contact@mmoccul.com' },
-      { label: 'Monday – Friday | 8:00am – 5:00pm' },
+      { label: 'Monday – Saturday | 8:00am – 4:30pm' },
     ],
   },
   {
@@ -133,7 +133,7 @@ export const ContactPage = () => {
               <span className="contact-kicker">Send us a message</span>
               <h2>How can we help you today?</h2>
               <p>Share a few details and your email app will prepare a message for our customer care team.</p>
-              <div className="contact-form-intro__note"><Clock3 size={18} /> Customer care hours: Monday – Friday, 8:00am – 5:00pm</div>
+              <div className="contact-form-intro__note"><Clock3 size={18} /> Customer care hours: Monday – Saturday, 8:00am – 4:30pm</div>
               <a className="contact-inline-link" href="mailto:contact@mmoccul.com">Email us directly <ArrowUpRight size={15} /></a>
             </div>
             <form className="contact-form contact-reveal" onSubmit={handleSubmit} style={{ '--contact-delay': '100ms' }}>

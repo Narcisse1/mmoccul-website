@@ -24,12 +24,12 @@ import { Footer } from '../sections/Footer'
 import { useHeroParallax } from '../hooks/useHeroParallax'
 import { usePointerAtmosphere } from '../hooks/usePointerAtmosphere'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
-import { branches, branchPhone, branchAddress, branchDirectionsUrl } from '../data/branches'
+import { branches, currentBranches, branchPhone, branchAddress, branchDirectionsUrl } from '../data/branches'
 import branchHero from '../assets/assets3/community.png'
 import branchMapImage from '../assets/assets4/optimized/cameroon-branches.png'
 import './BranchesPage.css'
 
-const openingHours = 'Mon–Fri 8:00am – 5:00pm'
+const openingHours = 'Mon–Sat 8:00am – 4:30pm'
 export { branches }
 
 const mapEmbedUrl = (branch) => `https://maps.google.com/maps?q=${encodeURIComponent(branch ? branchAddress(branch) : 'MMOCCUL branches, Cameroon')}&z=${branch ? 15 : 6}&output=embed`
@@ -137,11 +137,12 @@ export const BranchesPage = () => {
             <div className="branches-hero__copy">
               <span className="branches-kicker branches-kicker--hero"><i /> Our Branches</span>
               <h1 id="branches-hero-title">Find a Branch<br /><em>Near You</em></h1>
-              <p>MMOCCUL serves members across Cameroon with 13 branches, including our Head Office at Damas, Yaoundé.</p>
+              <p>MMOCCUL has {branches.length}+ branch locations across Cameroon, including {currentBranches.length} operating branches and a Douala Akwa branch coming soon.</p>
               <div className="branches-hero__trust">
-                <span><Building2 size={15} /> 13 Branches</span><i />
+                <span><Building2 size={15} /> {branches.length}+ Branches</span><i />
                 <span><MapPin size={15} /> Nationwide Network</span><i />
-                <span><ShieldCheck size={15} /> COBAC Licensed</span>
+                <span><ShieldCheck size={15} /> COBAC Licensed</span><i />
+                <span><Clock3 size={15} /> Douala Akwa Coming Soon</span>
               </div>
             </div>
             <figure className="branches-hero__map">
@@ -155,10 +156,10 @@ export const BranchesPage = () => {
         <section className="branches-stats">
           <div className="branches-shell branches-stats__grid">
             {[
-              { value: '13', label: 'Branches', icon: Building2 },
+              { value: String(branches.length), label: 'Branches', icon: Building2 },
               { value: 'Damas', label: 'Head Office', icon: MapPin },
               { value: '5+', label: 'Regions served', icon: Users },
-              { value: 'Growing', label: 'Network', icon: ArrowRight },
+              { value: 'Douala Akwa', label: 'Coming soon', icon: Clock3 },
             ].map(({ value, label, icon: Icon }, index) => (
               <article className="branches-stat branches-reveal" key={label} style={{ '--branches-delay': `${index * 60}ms` }}>
                 <span className="branches-stat__icon"><Icon size={19} /></span>
@@ -174,7 +175,7 @@ export const BranchesPage = () => {
             <BranchHeading
               eyebrow="Our network"
               title="Find your nearest branch"
-              description="Explore our branch network and get the address, opening hours, or directions you need."
+              description="Explore current branches and the upcoming Douala Akwa location to find addresses, opening hours, and directions."
             />
             <div className="branches-filters branches-reveal">
               <label className="branches-search">
@@ -215,7 +216,8 @@ export const BranchesPage = () => {
                     <div className="branch-card__top">
                       <span className="branch-card__icon"><MapPin size={19} /></span>
                       {activeBranch.headOffice && <span className="branch-card__badge"><ShieldCheck size={12} /> Head Office</span>}
-                      {!activeBranch.headOffice && <span className="branch-card__number">{String(activeBranch.id).padStart(2, '0')}</span>}
+                      {activeBranch.openingYear && <span className="branch-card__badge"><Clock3 size={12} /> Opening {activeBranch.openingYear}</span>}
+                      {!activeBranch.headOffice && !activeBranch.openingYear && <span className="branch-card__number">{String(activeBranch.id).padStart(2, '0')}</span>}
                     </div>
                     <span className="branch-card__eyebrow">MMOCCUL branch</span>
                     <h3><Link to={`/branches/${activeBranch.slug}`}>{activeBranch.name}</Link></h3>
